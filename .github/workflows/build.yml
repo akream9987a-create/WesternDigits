@@ -1,4 +1,4 @@
-name: Build Fabric Mod
+name: Build WesternDigits (1.21.11)
 
 on:
   push:
@@ -15,22 +15,29 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '21' # غيّرها إلى 17 إذا كان المود لإصدار ماينكرافت أقدم من 1.20.5
+          java-version: '21'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Mod with Gradle
+      - name: Ensure Gradle Wrapper exists
+        if: ${{ hashFiles('gradlew') == '' }}
+        run: gradle wrapper
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build Mod
         run: ./gradlew build
 
       - name: Upload Built Mod (.jar)
         uses: actions/upload-artifact@v4
         with:
-          name: WesternDigits-Mod
+          name: WesternDigits-1.21.11
           path: |
             build/libs/*.jar
             !build/libs/*-sources.jar
