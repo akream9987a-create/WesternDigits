@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "western_digits",
+  "version": "${version}",
+  "name": "WesternDigits",
+  "description": "Converts Arabic-Indic and Persian digits in outgoing commands to ASCII digits.",
+  "authors": ["WesternDigits contributors"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.akram.westerndigits.WesternDigitsClient"
+    ]
+  },
+  "mixins": [
+    "western_digits.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21"
+  }
+}
