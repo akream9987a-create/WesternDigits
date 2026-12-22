@@ -1,0 +1,36 @@
+name: Build Fabric Mod
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21' # غيّرها إلى 17 إذا كان المود لإصدار ماينكرافت أقدم من 1.20.5
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build Mod with Gradle
+        run: ./gradlew build
+
+      - name: Upload Built Mod (.jar)
+        uses: actions/upload-artifact@v4
+        with:
+          name: WesternDigits-Mod
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
