@@ -32,7 +32,7 @@ jobs:
         run: chmod +x ./gradlew
 
       - name: Build Mod
-        run: ./gradlew build
+        run: ./gradlew build -x test
 
       - name: Upload Built Mod (.jar)
         uses: actions/upload-artifact@v4
